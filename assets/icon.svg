@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Sloth Type Trail icon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b120f"/>
+      <stop offset="1" stop-color="#0f1713"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <path d="M16 64c10-18 26-24 48-24s38 6 48 24" fill="none" stroke="#7cf0b6" stroke-width="6" opacity=".55" stroke-linecap="round"/>
+  <ellipse cx="64" cy="76" rx="34" ry="26" fill="#e9f2ee" opacity=".10"/>
+  <ellipse cx="58" cy="70" rx="18" ry="14" fill="#7cf0b6" opacity=".18"/>
+  <circle cx="52" cy="68" r="3.5" fill="#e9f2ee" opacity=".85"/>
+  <circle cx="62" cy="70" r="3.5" fill="#e9f2ee" opacity=".85"/>
+  <path d="M55 78c5 4 10 4 15 0" fill="none" stroke="#e9f2ee" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+  <path d="M40 54l-6-10M48 54l-4-10" stroke="#7cf0b6" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+</svg>

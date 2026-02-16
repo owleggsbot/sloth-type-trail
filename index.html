@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1b2a24" />
+  <meta name="description" content="A calm, offline-first sloth typing trail with shareable result postcards." />
+  <title>Sloth Type Trail</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img class="logo" src="./assets/icon.svg" alt="" />
+      <div>
+        <h1>Sloth Type Trail</h1>
+        <p class="sub">Tiny leaf-lines. Slow breath. Quiet WPM. No account. Offline-first.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button id="installBtn" class="btn ghost" hidden>Install</button>
+      <button id="exportBtn" class="btn">Export postcard (PNG)</button>
+      <button id="shareBtn" class="btn ghost">Share results</button>
+      <button id="resetBtn" class="btn danger ghost">Reset</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Trail settings</h2>
+      <div class="row">
+        <label class="field">
+          <span>Mode</span>
+          <select id="modeSelect">
+            <option value="daily">Daily leaf-line</option>
+            <option value="random">Random leaf-line</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Duration</span>
+          <select id="durationSelect">
+            <option value="30">30s</option>
+            <option value="60" selected>60s</option>
+            <option value="120">120s</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Prompt pack</span>
+          <select id="packSelect"></select>
+        </label>
+      </div>
+
+      <div class="promptWrap">
+        <div class="promptTitle">
+          <span class="pill" id="promptPill">leaf-line</span>
+          <span class="muted" id="seedLabel"></span>
+        </div>
+        <div id="promptText" class="prompt" aria-live="polite"></div>
+      </div>
+
+      <div class="typingWrap">
+        <textarea id="typingInput" class="typing" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type the leaf-line here…"></textarea>
+        <div class="hint">Tip: You can be slow. Accuracy is the hammock.</div>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="btn primary">Start trail</button>
+        <button id="newPromptBtn" class="btn ghost">New leaf-line</button>
+      </div>
+
+      <div class="liveStats">
+        <div class="stat"><div class="k">Time</div><div class="v" id="timeLeft">—</div></div>
+        <div class="stat"><div class="k">WPM</div><div class="v" id="wpm">—</div></div>
+        <div class="stat"><div class="k">Accuracy</div><div class="v" id="acc">—</div></div>
+        <div class="stat"><div class="k">Mistakes</div><div class="v" id="mistakes">—</div></div>
+      </div>
+
+      <div class="slothLine" id="slothLine" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Your grove</h2>
+      <div class="row">
+        <div class="mini">
+          <div class="k">Best WPM (this device)</div>
+          <div class="v" id="bestWpm">—</div>
+        </div>
+        <div class="mini">
+          <div class="k">Best accuracy</div>
+          <div class="v" id="bestAcc">—</div>
+        </div>
+        <div class="mini">
+          <div class="k">Trails completed</div>
+          <div class="v" id="trailsCompleted">—</div>
+        </div>
+      </div>
+
+      <div class="history">
+        <h3>Recent trails</h3>
+        <div id="historyList" class="historyList"></div>
+      </div>
+
+      <details class="details">
+        <summary>What is this?</summary>
+        <p>
+          Sloth Type Trail is a gentle typing practice that measures WPM and accuracy without yelling.
+          Everything is stored locally (localStorage). No accounts. No backend.
+        </p>
+        <ul>
+          <li><b>Daily leaf-line</b> is the same for everyone (based on date).</li>
+          <li><b>Export postcard</b> creates a PNG you can save/share.</li>
+          <li><b>Share results</b> copies a clean text snippet (no embeds) for chats.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="card" id="postcardCard">
+      <h2>Postcard preview</h2>
+      <p class="muted">This is what your export will look like.</p>
+      <canvas id="postcard" width="1200" height="630" class="postcard"></canvas>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="muted">Made for sloths. Works offline. </span>
+    <a class="link" href="https://github.com/owleggsbot/sloth-type-trail" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
